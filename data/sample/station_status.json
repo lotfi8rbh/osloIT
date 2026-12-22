@@ -1,0 +1,289 @@
+{
+ "synthetic": true,
+ "last_updated": 1782192600,
+ "ttl": 10,
+ "data": {
+  "stations": [
+   {
+    "station_id": "1000",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 3,
+    "num_docks_available": 14
+   },
+   {
+    "station_id": "1001",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 1,
+    "num_docks_available": 15
+   },
+   {
+    "station_id": "1002",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 21,
+    "num_docks_available": 3
+   },
+   {
+    "station_id": "1003",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 25,
+    "num_docks_available": 1
+   },
+   {
+    "station_id": "1004",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 11,
+    "num_docks_available": 17
+   },
+   {
+    "station_id": "1005",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 6,
+    "num_docks_available": 10
+   },
+   {
+    "station_id": "1006",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 6,
+    "num_docks_available": 22
+   },
+   {
+    "station_id": "1007",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 22,
+    "num_docks_available": 5
+   },
+   {
+    "station_id": "1008",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 0,
+    "num_docks_available": 17
+   },
+   {
+    "station_id": "1009",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 6,
+    "num_docks_available": 7
+   },
+   {
+    "station_id": "1010",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 8,
+    "num_docks_available": 18
+   },
+   {
+    "station_id": "1011",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 0,
+    "num_docks_available": 27
+   },
+   {
+    "station_id": "1012",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 18,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1013",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 2,
+    "num_docks_available": 13
+   },
+   {
+    "station_id": "1014",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 3,
+    "num_docks_available": 11
+   },
+   {
+    "station_id": "1015",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 17,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1016",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 7,
+    "num_docks_available": 19
+   },
+   {
+    "station_id": "1017",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 18,
+    "num_docks_available": 0
+   },
+   {
+    "station_id": "1018",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 9,
+    "num_docks_available": 3
+   },
+   {
+    "station_id": "1019",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 22,
+    "num_docks_available": 3
+   },
+   {
+    "station_id": "1020",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 21,
+    "num_docks_available": 5
+   },
+   {
+    "station_id": "1021",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 13,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1022",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 14,
+    "num_docks_available": 8
+   },
+   {
+    "station_id": "1023",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 17,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1024",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 2,
+    "num_docks_available": 19
+   },
+   {
+    "station_id": "1025",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 11,
+    "num_docks_available": 1
+   },
+   {
+    "station_id": "1026",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 22,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1027",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 1,
+    "num_docks_available": 15
+   },
+   {
+    "station_id": "1028",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 4,
+    "num_docks_available": 18
+   },
+   {
+    "station_id": "1029",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 2,
+    "num_docks_available": 18
+   },
+   {
+    "station_id": "1030",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 4,
+    "num_docks_available": 19
+   },
+   {
+    "station_id": "1031",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 2,
+    "num_docks_available": 12
+   },
+   {
+    "station_id": "1032",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 18,
+    "num_docks_available": 0
+   },
+   {
+    "station_id": "1033",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 18,
+    "num_docks_available": 6
+   },
+   {
+    "station_id": "1034",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 12,
+    "num_docks_available": 14
+   },
+   {
+    "station_id": "1035",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 11,
+    "num_docks_available": 8
+   },
+   {
+    "station_id": "1036",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 10,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1037",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 23,
+    "num_docks_available": 2
+   },
+   {
+    "station_id": "1038",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 10,
+    "num_docks_available": 11
+   },
+   {
+    "station_id": "1039",
+    "is_installed": 1,
+    "is_renting": 1,
+    "num_bikes_available": 18,
+    "num_docks_available": 6
+   }
+  ]
+ }
+}
