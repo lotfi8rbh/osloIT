@@ -66,9 +66,12 @@ def normalise(csv_text: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     # The files have no trip id, so we build one from the fields that identify a trip.
     keys = (
         raw["started_at"].astype(str)
-        + "|" + raw["ended_at"].astype(str)
-        + "|" + raw["start_station_id"]
-        + "|" + raw["end_station_id"]
+        + "|"
+        + raw["ended_at"].astype(str)
+        + "|"
+        + raw["start_station_id"]
+        + "|"
+        + raw["end_station_id"]
     )
     raw["trip_id"] = [hashlib.sha1(key.encode()).hexdigest()[:20] for key in keys]
     raw = raw.drop_duplicates(subset="trip_id")
