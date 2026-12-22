@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oslo Bike Rebalancer</title>
+  <link rel="stylesheet" href="/static/vendor/leaflet.css">
+  <style>
+    body { margin: 0; display: flex; height: 100vh; font: 14px/1.4 system-ui, sans-serif; }
+    #map { flex: 1; }
+    aside { width: 340px; overflow-y: auto; padding: 16px; border-left: 1px solid #ccc; }
+    h1 { font-size: 18px; margin: 0 0 8px; }
+    li { margin-bottom: 6px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; }
+    .muted { color: #666; }
+    #warning { background: #fff3cd; padding: 8px; border-radius: 4px; }
+    @media (max-width: 700px) {
+      body { flex-direction: column; }
+      #map { flex: none; height: 55vh; }
+      aside { width: auto; border-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <aside>
+    <h1>Oslo Bike Rebalancer</h1>
+    <p id="warning" hidden></p>
+    <p>
+      <span class="dot" style="background:#d73027"></span> empty or full within 2 h
+      <span class="dot" style="background:#f39c12"></span> getting close
+      <span class="dot" style="background:#1a9850"></span> fine
+    </p>
+    <p id="summary">Loading…</p>
+    <p id="hint"></p>
+    <ol id="steps"></ol>
+    <p class="muted" id="compare"></p>
+    <p class="muted">
+      Data: Oslo Bysykkel open data (NLOD). <a href="/docs">API docs</a>
+    </p>
+  </aside>
+
+  <script src="/static/vendor/leaflet.js"></script>
+  <script>
+    // Leaflet draws an interactive map: a tile layer for the streets, then our shapes.
+    const map = L.map("map").setView([59.9139, 10.7522], 13);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+    const layer = L.layerGroup().addTo(map);
+    const colours = { empty_risk: "#d73027", full_risk: "#d73027", warning: "#f39c12", ok: "#1a9850" };
+    const text = (id, value) => { document.getElementById(id).textContent = value; };
+
+    // Station names come from an external feed: always insert them as text, never as HTML.
+    function popup(station) {
+      const node = document.createElement("div");
+      node.textContent = `${station.name}: ${station.bikes} bikes, ${station.docks} free docks. ` +
+        `In 2 h: about ${station.predicted_bikes} bikes (${station.status.replace("_", " ")}).`;
+      return node;
+    }
+
+    async function getJson(url) {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error(`${url} returned ${response.status}`);
+      return response.json();
+    }
+
+    async function refresh() {
+      const [{ stations }, plan] = await Promise.all([getJson("/stations"), getJson("/plan")]);
+      layer.clearLayers();
+      for (const s of stations) {
+        L.circleMarker([s.lat, s.lon], {
+          radius: 6, weight: 1, color: "#333", fillColor: colours[s.status], fillOpacity: 0.9,
+        }).bindPopup(popup(s)).addTo(layer);
+      }
+
+      const route = plan.optimised;
+      if (route.stops.length) {
+        const depot = [plan.depot.lat, plan.depot.lon];
+        const path = [depot, ...route.stops.map((s) => [s.lat, s.lon]), depot];
+        L.polyline(path, { color: "#2c5aa0", weight: 3 }).addTo(layer);
+      }
+
+      const steps = document.getElementById("steps");
+      steps.replaceChildren(...route.stops.map((s) => {
+        const item = document.createElement("li");
+        item.textContent = `${s.action} ${s.bikes} bikes at ${s.name} (on board: ${s.load_after})`;
+        return item;
+      }));
+
+      text("summary", `${plan.at_risk} stations at risk. This route fixes ${route.stations_fixed} ` +
+        `in ${route.distance_km} km (straight-line). Van starts with ${plan.start_load} of ` +
+        `${plan.capacity} bikes. Data from ${new Date(plan.snapshot_at).toLocaleString()}.`);
+      // Without any full station the van can only hand out the bikes it starts with.
+      const noPickups = stations.every((s) => s.van_change <= 0);
+      text("hint", noPickups && plan.at_risk > route.stations_fixed
+        ? "No station has too many bikes right now, so the van can only deliver what it carries."
+        : "");
+      text("compare", `Nearest-station-first would fix ${plan.greedy.stations_fixed} in ` +
+        `${plan.greedy.distance_km} km.`);
+      const warning = document.getElementById("warning");
+      warning.hidden = plan.source === "live";
+      warning.textContent = plan.source === "stale"
+        ? "Live feed unreachable: showing the last stored data."
+        : "Offline demo: SYNTHETIC sample data, not real stations.";
+    }
+
+    const run = () => refresh().catch((error) => text("summary", `Could not load: ${error.message}`));
+    run();
+    setInterval(run, 120000);
+  </script>
+</body>
+</html>

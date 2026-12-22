@@ -1,0 +1,4 @@
+started_at,ended_at,duration,start_station_id,start_station_name,start_station_description,start_station_latitude,start_station_longitude,end_station_id,end_station_name,end_station_description,end_station_latitude,end_station_longitude
+2026-05-04 06:00:14.066000+00:00,2026-05-04 06:11:02.000000+00:00,647,1,Test A,a,59.91,10.75,2,Test B,b,59.92,10.76
+2026-05-04 06:07:00.000000+00:00,2026-05-04 06:20:00.000000+00:00,780,2,Test B,b,59.92,10.76,3,Test C,c,59.93,10.74
+2026-05-04 15:30:00.000000+00:00,2026-05-04 15:45:00.000000+00:00,900,3,Test C,c,59.93,10.74,1,Test A,a,59.91,10.75

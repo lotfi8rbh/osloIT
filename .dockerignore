@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!src/
+!data/sample/
+!models/
+**/__pycache__
+**/*.egg-info

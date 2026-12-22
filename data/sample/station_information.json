@@ -1,0 +1,289 @@
+{
+ "synthetic": true,
+ "last_updated": 1782192600,
+ "ttl": 10,
+ "data": {
+  "stations": [
+   {
+    "station_id": "1000",
+    "name": "Synthetic station 01",
+    "lat": 59.918047,
+    "lon": 10.721516,
+    "capacity": 17
+   },
+   {
+    "station_id": "1001",
+    "name": "Synthetic station 02",
+    "lat": 59.923759,
+    "lon": 10.735119,
+    "capacity": 16
+   },
+   {
+    "station_id": "1002",
+    "name": "Synthetic station 03",
+    "lat": 59.917865,
+    "lon": 10.750399,
+    "capacity": 24
+   },
+   {
+    "station_id": "1003",
+    "name": "Synthetic station 04",
+    "lat": 59.898262,
+    "lon": 10.728581,
+    "capacity": 26
+   },
+   {
+    "station_id": "1004",
+    "name": "Synthetic station 05",
+    "lat": 59.924764,
+    "lon": 10.749743,
+    "capacity": 28
+   },
+   {
+    "station_id": "1005",
+    "name": "Synthetic station 06",
+    "lat": 59.919256,
+    "lon": 10.754587,
+    "capacity": 16
+   },
+   {
+    "station_id": "1006",
+    "name": "Synthetic station 07",
+    "lat": 59.907457,
+    "lon": 10.75309,
+    "capacity": 28
+   },
+   {
+    "station_id": "1007",
+    "name": "Synthetic station 08",
+    "lat": 59.920873,
+    "lon": 10.739543,
+    "capacity": 27
+   },
+   {
+    "station_id": "1008",
+    "name": "Synthetic station 09",
+    "lat": 59.918275,
+    "lon": 10.767044,
+    "capacity": 17
+   },
+   {
+    "station_id": "1009",
+    "name": "Synthetic station 10",
+    "lat": 59.91743,
+    "lon": 10.774479,
+    "capacity": 13
+   },
+   {
+    "station_id": "1010",
+    "name": "Synthetic station 11",
+    "lat": 59.914241,
+    "lon": 10.760221,
+    "capacity": 26
+   },
+   {
+    "station_id": "1011",
+    "name": "Synthetic station 12",
+    "lat": 59.920461,
+    "lon": 10.731744,
+    "capacity": 27
+   },
+   {
+    "station_id": "1012",
+    "name": "Synthetic station 13",
+    "lat": 59.905063,
+    "lon": 10.770491,
+    "capacity": 20
+   },
+   {
+    "station_id": "1013",
+    "name": "Synthetic station 14",
+    "lat": 59.911945,
+    "lon": 10.739664,
+    "capacity": 15
+   },
+   {
+    "station_id": "1014",
+    "name": "Synthetic station 15",
+    "lat": 59.908115,
+    "lon": 10.774179,
+    "capacity": 14
+   },
+   {
+    "station_id": "1015",
+    "name": "Synthetic station 16",
+    "lat": 59.921086,
+    "lon": 10.725405,
+    "capacity": 19
+   },
+   {
+    "station_id": "1016",
+    "name": "Synthetic station 17",
+    "lat": 59.914377,
+    "lon": 10.775062,
+    "capacity": 26
+   },
+   {
+    "station_id": "1017",
+    "name": "Synthetic station 18",
+    "lat": 59.910391,
+    "lon": 10.751698,
+    "capacity": 18
+   },
+   {
+    "station_id": "1018",
+    "name": "Synthetic station 19",
+    "lat": 59.904517,
+    "lon": 10.720981,
+    "capacity": 12
+   },
+   {
+    "station_id": "1019",
+    "name": "Synthetic station 20",
+    "lat": 59.910814,
+    "lon": 10.744353,
+    "capacity": 25
+   },
+   {
+    "station_id": "1020",
+    "name": "Synthetic station 21",
+    "lat": 59.913998,
+    "lon": 10.753553,
+    "capacity": 26
+   },
+   {
+    "station_id": "1021",
+    "name": "Synthetic station 22",
+    "lat": 59.910593,
+    "lon": 10.75902,
+    "capacity": 15
+   },
+   {
+    "station_id": "1022",
+    "name": "Synthetic station 23",
+    "lat": 59.929429,
+    "lon": 10.727645,
+    "capacity": 22
+   },
+   {
+    "station_id": "1023",
+    "name": "Synthetic station 24",
+    "lat": 59.925981,
+    "lon": 10.724516,
+    "capacity": 19
+   },
+   {
+    "station_id": "1024",
+    "name": "Synthetic station 25",
+    "lat": 59.881366,
+    "lon": 10.75719,
+    "capacity": 21
+   },
+   {
+    "station_id": "1025",
+    "name": "Synthetic station 26",
+    "lat": 59.891232,
+    "lon": 10.740531,
+    "capacity": 12
+   },
+   {
+    "station_id": "1026",
+    "name": "Synthetic station 27",
+    "lat": 59.911803,
+    "lon": 10.758088,
+    "capacity": 24
+   },
+   {
+    "station_id": "1027",
+    "name": "Synthetic station 28",
+    "lat": 59.908834,
+    "lon": 10.771188,
+    "capacity": 16
+   },
+   {
+    "station_id": "1028",
+    "name": "Synthetic station 29",
+    "lat": 59.916464,
+    "lon": 10.71098,
+    "capacity": 22
+   },
+   {
+    "station_id": "1029",
+    "name": "Synthetic station 30",
+    "lat": 59.916508,
+    "lon": 10.75856,
+    "capacity": 20
+   },
+   {
+    "station_id": "1030",
+    "name": "Synthetic station 31",
+    "lat": 59.939314,
+    "lon": 10.782816,
+    "capacity": 23
+   },
+   {
+    "station_id": "1031",
+    "name": "Synthetic station 32",
+    "lat": 59.900556,
+    "lon": 10.744762,
+    "capacity": 14
+   },
+   {
+    "station_id": "1032",
+    "name": "Synthetic station 33",
+    "lat": 59.909369,
+    "lon": 10.73193,
+    "capacity": 18
+   },
+   {
+    "station_id": "1033",
+    "name": "Synthetic station 34",
+    "lat": 59.938413,
+    "lon": 10.771006,
+    "capacity": 24
+   },
+   {
+    "station_id": "1034",
+    "name": "Synthetic station 35",
+    "lat": 59.92166,
+    "lon": 10.758536,
+    "capacity": 26
+   },
+   {
+    "station_id": "1035",
+    "name": "Synthetic station 36",
+    "lat": 59.921857,
+    "lon": 10.774597,
+    "capacity": 19
+   },
+   {
+    "station_id": "1036",
+    "name": "Synthetic station 37",
+    "lat": 59.907732,
+    "lon": 10.74357,
+    "capacity": 12
+   },
+   {
+    "station_id": "1037",
+    "name": "Synthetic station 38",
+    "lat": 59.894123,
+    "lon": 10.715155,
+    "capacity": 25
+   },
+   {
+    "station_id": "1038",
+    "name": "Synthetic station 39",
+    "lat": 59.91591,
+    "lon": 10.74945,
+    "capacity": 21
+   },
+   {
+    "station_id": "1039",
+    "name": "Synthetic station 40",
+    "lat": 59.915208,
+    "lon": 10.741054,
+    "capacity": 24
+   }
+  ]
+ }
+}
