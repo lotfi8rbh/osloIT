@@ -1,0 +1,47 @@
+# Local stack: PostgreSQL, the API and the poller. The password is for local use only.
+x-app: &app
+  build: .
+  environment:
+    DATABASE_URL: postgresql+psycopg://bikes:${POSTGRES_PASSWORD:-local-only}@db:5432/bikes
+    DATA_MODE: ${DATA_MODE:-live}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bikes
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-only}
+      POSTGRES_DB: bikes
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bikes"]
+      interval: 3s
+      retries: 20
+
+  api:
+    <<: *app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"
+      interval: 5s
+      retries: 20
+
+  poller:
+    <<: *app
+    command: python -m bikerebalancer.poll_gbfs --every 10
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy  # the API creates the tables first
+
+volumes:
+  pgdata:
