@@ -18,6 +18,8 @@ TRIPS_BASE_URL = "https://data.urbansharing.com/oslobysykkel.no/trips/v1"
 # The open-data API asks every client to identify itself.
 CLIENT_IDENTIFIER = os.getenv("CLIENT_IDENTIFIER", "lotfirabah-oslobikerebalancer")
 POLL_MINUTES = 10
+# Also poll from inside the API while it is running (used in the cloud, no extra service).
+POLL_IN_API = os.getenv("POLL_IN_API", "false").lower() == "true"
 
 VAN_CAPACITY = 20
 VAN_START_LOAD = 10  # half full, so the van can deliver as well as collect

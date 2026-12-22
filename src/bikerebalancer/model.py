@@ -16,6 +16,10 @@ from bikerebalancer import features as ft
 MAX_TRAIN_ROWS = 1_000_000
 MAX_TEST_ROWS = 500_000
 MAX_TEST_DAYS = 60
+# Live, the lag features are often unknown (history is published late, the app may just
+# have woken up). Hiding them in part of the training rows teaches the model to cope.
+HIDE_LAGS_SHARE = 0.2
+LAG_COLUMNS = [i for i, name in enumerate(ft.FEATURES) if name.startswith(("recent", "lag"))]
 
 
 @dataclass
@@ -106,12 +110,19 @@ def train(flow: pd.DataFrame, seed: int = 0, max_iter: int = 200) -> tuple[Forec
     estimator = HistGradientBoostingRegressor(
         max_iter=max_iter, learning_rate=0.05, min_samples_leaf=100, random_state=seed
     )
-    estimator.fit(matrix(t, s), w["target"][t, s])
+    x = matrix(t, s)
+    hidden = np.nonzero(rng.random(len(t)) < HIDE_LAGS_SHARE)[0]
+    x[np.ix_(hidden, LAG_COLUMNS)] = np.nan
+    estimator.fit(x, w["target"][t, s])
 
     t, s = _sample(test_mask, MAX_TEST_ROWS, rng)
     truth = w["target"][t, s]
+    x = matrix(t, s)
+    cold = x.copy()
+    cold[:, LAG_COLUMNS] = np.nan
     errors = {
-        "model": estimator.predict(matrix(t, s)) - truth,
+        "model": estimator.predict(x) - truth,
+        "model_cold_start": estimator.predict(cold) - truth,
         "last_week": w["lag_1w"][t, s] - truth,
         "zero": -truth,
     }
