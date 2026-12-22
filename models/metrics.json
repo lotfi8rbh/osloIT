@@ -1,0 +1,29 @@
+{
+  "mae_model": 0.7871310380863732,
+  "mae_model_cold_start": 0.8089360670378917,
+  "mae_last_week": 1.077978,
+  "mae_zero": 0.80866,
+  "rmse_model": 1.377673854592321,
+  "rmse_model_cold_start": 1.433406729972837,
+  "rmse_last_week": 1.923759340458156,
+  "rmse_zero": 1.7548002735354244,
+  "test_rows": 500000,
+  "test_from": "2026-10-02",
+  "test_to": "2026-11-30",
+  "train_from": "2025-11-30",
+  "data": "Oslo Bysykkel (NLOD)",
+  "optimiser": {
+    "scenarios": 50,
+    "inventory": "simulated",
+    "greedy": {
+      "stations_per_plan": 36.56,
+      "km_per_plan": 14.792539999999997,
+      "stations_per_km": 2.4715160479539016
+    },
+    "optimised": {
+      "stations_per_plan": 38.38,
+      "km_per_plan": 14.697539999999995,
+      "stations_per_km": 2.611321350375642
+    }
+  }
+}

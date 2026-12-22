@@ -37,12 +37,15 @@ def backtest(test: model.TestSet, stations: pd.DataFrame, seed: int = 0, seconds
     holds at the start of a scenario is SIMULATED, because trip files do not say.
     """
     rng = np.random.default_rng(seed)
+    # Stations without a capacity are absent from the live feed (removed): no van goes there.
+    active = stations["capacity"].notna().to_numpy()
+    stations = stations[active]
     depot = rebalance.central_depot(list(zip(stations["lat"], stations["lon"], strict=True)))
     totals = {name: {"stations": 0, "km": 0.0} for name in ("greedy", "optimised")}
     for predicted in test.predictions:
         candidates = []
-        for row, flow in zip(stations.itertuples(), predicted, strict=True):
-            capacity = 20 if pd.isna(row.capacity) else int(row.capacity)
+        for row, flow in zip(stations.itertuples(), predicted[active], strict=True):
+            capacity = int(row.capacity)
             bikes = int(round(rng.beta(0.6, 0.6) * capacity))
             change = risk.assess(bikes, capacity - bikes, float(flow)).van_change
             candidates.append(

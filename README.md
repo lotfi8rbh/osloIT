@@ -56,30 +56,37 @@ starts from the greedy route, so it never serves fewer stations than greedy.
 
 ## Results
 
-> **These numbers come from SYNTHETIC data** (invented stations and trips). They show
-> that the pipeline works, not how well it does in Oslo. Real results are still to be
-> produced with `ingest_history` and `train`.
-
-Forecast error, in bikes per station over 2 hours (91,880 test rows):
+Real Oslo Bysykkel data: 1,162,517 trips, December 2025 to November 2026. Trained on the
+earlier months, tested on 2 October to 30 November 2026 (500,000 sampled rows). Error is
+in bikes per station over 2 hours; lower is better.
 
 | Method | MAE | RMSE |
 |---|---|---|
-| Model | 0.97 | 1.61 |
-| Model without any live or recent input | 0.98 | 1.62 |
-| Baseline: same time last week | 1.31 | 2.19 |
-| Baseline: always zero | 1.19 | 2.22 |
+| **Model** | **0.79** | **1.38** |
+| Model without any live or recent input | 0.81 | 1.43 |
+| Baseline: same time last week | 1.08 | 1.92 |
+| Baseline: always zero | 0.81 | 1.75 |
 
-Route planning, average of 50 scenarios (predictions from unseen days, **simulated**
-starting inventory):
+The model's MAE is 27% lower than "same time last week". Against "always zero" it is only
+3% lower on MAE, because most station windows see almost no net change. The gain shows on
+RMSE (21% lower), which weighs the large swings that matter for rebalancing.
+
+Route planning, average of 50 scenarios:
 
 | Planner | At-risk stations fixed | km driven | Stations per km |
 |---|---|---|---|
-| OR-Tools | 12.8 | 12.3 | 1.04 |
-| Greedy, nearest first | 12.1 | 13.0 | 0.93 |
+| **OR-Tools** | **38.4** | **14.7** | **2.61** |
+| Greedy, nearest first | 36.6 | 14.8 | 2.47 |
 
-![Map with station risk and van route, synthetic data](docs/screenshot.png)
+Station positions and predictions are real; **the starting number of bikes in each station
+is simulated**, because trip files do not record it. The counts are optimistic: loading
+time is ignored, and a van would not make 38 stops in 2 hours.
 
-*Synthetic sample data. Street tiles were unavailable where the screenshot was taken.*
+![Map with station risk and van route](docs/screenshot.png)
+
+*Live data, 22 December 2026. Only 194 bikes were in stations, so nearly all were at risk
+of being empty and the van could serve just three. Street tiles were unavailable where the
+screenshot was taken.*
 
 ## How to run
 
@@ -88,9 +95,7 @@ docker compose up --build                     # live data, then open http://loca
 DATA_MODE=sample docker compose up --build    # offline, synthetic sample
 ```
 
-Without a committed model, the build trains a demo model on synthetic data (a few minutes).
-
-To train on real data:
+The committed model is trained on real data. To retrain it:
 
 ```bash
 python -m venv .venv && . .venv/bin/activate && pip install -r requirements-dev.txt -e .
@@ -98,7 +103,8 @@ python -m bikerebalancer.ingest_history --months 12
 python -m bikerebalancer.poll_gbfs && python -m bikerebalancer.train
 ```
 
-Commit `models/model.joblib` and `models/metrics.json`, then rebuild.
+Commit `models/model.joblib` and `models/metrics.json`, then rebuild. Ingestion takes about
+2 minutes and training about 2 minutes.
 
 Tests: `pytest`. Lint: `ruff check .`
 
@@ -150,7 +156,9 @@ OpenStreetMap.
 - Weather, holidays and events are not inputs.
 - Distances are straight lines, so real driving is longer.
 - The van serves each station once, with a fixed number of bikes; travel and loading
-  time are ignored.
+  time are ignored, and only the 15 km limit bounds the route.
+- The van only collects from stations close to full. When there are none, it can deliver
+  just the bikes it starts with.
 - Trip files are published with a delay. Live "recent flow" comes from differences between
   snapshots, which also include bikes moved by the operator.
 - In the cloud with SQLite, snapshot history is lost when the app scales to zero, so

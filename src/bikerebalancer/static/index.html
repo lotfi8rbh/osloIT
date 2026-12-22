@@ -32,6 +32,7 @@
       <span class="dot" style="background:#1a9850"></span> fine
     </p>
     <p id="summary">Loading…</p>
+    <p id="hint"></p>
     <ol id="steps"></ol>
     <p class="muted" id="compare"></p>
     <p class="muted">
@@ -90,6 +91,11 @@
       text("summary", `${plan.at_risk} stations at risk. This route fixes ${route.stations_fixed} ` +
         `in ${route.distance_km} km (straight-line). Van starts with ${plan.start_load} of ` +
         `${plan.capacity} bikes. Data from ${new Date(plan.snapshot_at).toLocaleString()}.`);
+      // Without any full station the van can only hand out the bikes it starts with.
+      const noPickups = stations.every((s) => s.van_change <= 0);
+      text("hint", noPickups && plan.at_risk > route.stations_fixed
+        ? "No station has too many bikes right now, so the van can only deliver what it carries."
+        : "");
       text("compare", `Nearest-station-first would fix ${plan.greedy.stations_fixed} in ` +
         `${plan.greedy.distance_km} km.`);
       const warning = document.getElementById("warning");

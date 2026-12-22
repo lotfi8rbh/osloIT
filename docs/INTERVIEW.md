@@ -1,6 +1,6 @@
 # Interview notes
 
-Say only what you can show in the code. Replace the synthetic numbers once real ones exist.
+Say only what you can show in the code. The numbers are in the README and `models/metrics.json`.
 
 ## 1. Walk me through the architecture. Why batch history plus a live poller?
 They answer different questions. History teaches the model how each station behaves;
@@ -23,8 +23,9 @@ limit, so the route is good but not proven optimal.
 
 ## 3. How do you know the forecast is good enough?
 Time-based split with a 2-hour gap, so no training target overlaps the test. Error in
-bikes (MAE, RMSE) against two baselines: same time last week, and always zero. Zero is
-hard to beat on quiet stations, so I show it too. I also measure the error without live
+bikes (MAE, RMSE) against two baselines: same time last week, and always zero. MAE is
+0.79 against 1.08 for last week. Against zero it is 0.79 against 0.81, a small gain,
+because most station windows barely change; on RMSE it is 1.38 against 1.75. I also measure the error without live
 inputs, because that is what happens after a cold start.
 *Not yet measured:* how often the empty/full flag itself is right. That would be the next
 metric (precision and recall). Drift: log predictions, compare with what happened each
