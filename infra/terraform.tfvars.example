@@ -1,0 +1,2 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+image           = "ghcr.io/lotfi8rbh/osloit:REPLACE_WITH_COMMIT_SHA"
